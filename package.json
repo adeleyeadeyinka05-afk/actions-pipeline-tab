@@ -1,0 +1,19 @@
+{
+  "name": "actions-pipeline-tab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/index.js",
+    "test:ci": "node --test --test-reporter=spec --test-reporter-destination=stout --test-reporter=junit --test-reporter-destination=junit.xml",
+    "build": "node scripts/build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "prettier": "^3.10.2"
+  }
+
+}

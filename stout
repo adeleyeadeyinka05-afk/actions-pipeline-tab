@@ -1,0 +1,31 @@
+[32m✔ Add return the sum of two numbers [90m(0.938329ms)[39m[39m
+[32m✔ Substract return the difference [90m(0.214029ms)[39m[39m
+[32m✔ ApplyDiscount applies a percentage discount [90m(0.1769ms)[39m[39m
+[31m✖ applyDiscount rejects out of range percentages [90m(0.737224ms)[39m[39m
+[34mℹ tests 4[39m
+[34mℹ suites 0[39m
+[34mℹ pass 3[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 105.343939[39m
+
+[31m✖ failing tests:[39m
+
+test at test/calculator.test.js:20:1
+[31m✖ applyDiscount rejects out of range percentages [90m(0.737224ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Missing expected exception (RangeError).
+      at TestContext.<anonymous> [90m(/workspaces/actions-pipeline-tab/[39mtest/calculator.test.js:21:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:227:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1402:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:974:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1542:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1467:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    operator: [32m'throws'[39m,
+    diff: [32m'simple'[39m
+  }
