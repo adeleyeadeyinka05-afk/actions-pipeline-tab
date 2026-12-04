@@ -15,7 +15,7 @@ concurrency:
   group:cicd-${{github.ref}}
 
 jobs:
-  setup:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm build
-  build:
+  testing:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,3 +34,30 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  deploy-staging:
+    name: Deploy to Staging
+    needs: [build]
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{steps.deploy.outputs.url}}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-build
+          path: build
+      - name: Simulated deploy
+        id: deploy
+        env:
+          DEPLOY_TOKEN: ${{secrets.DEPLOY_TOKEN}}
+          APP_URL: ${{vars.APP_URL}}
+          VERSION: ${{needs.build.outputs.version}}
+        run: |
+          if [-z "$DEPLOY_TOKEN"]; then 
+            echo "::error::DEPLOY_TOKEN is not available to this job"
+            exit 1
+          fi
+          echo "DEPLOYING v$VERSION  to staging ($APP_URL)"
+          echo "Token valur (Github masks it): $DEPLOY_TOKEN"
+          cat  build/build-info.json
+          echo "url=$APP_URL" >> "$GITHUB_OUTPUT" 
